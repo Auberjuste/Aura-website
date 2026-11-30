@@ -1,0 +1,18 @@
+# Include these locations in the HTTPS virtual host. Serve ONLY an exported public directory.
+# The WSGI service must listen on loopback, not on a public interface.
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy no-referrer always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" always;
+
+location /api/ {
+    client_max_body_size 64k;
+    proxy_pass http://127.0.0.1:8091;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_read_timeout 60s;
+}
+
+location ~ /(?:\.|license_service/|tools/|tests/|__pycache__/|README) {
+    deny all;
+}
