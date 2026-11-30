@@ -1,3 +1,10 @@
 ﻿*.bak
 .DS_Store
 Thumbs.db
+
+license_service/
+admin.html
+tests/
+tools/
+Lancer Aura.bat
+*.txt
