@@ -1,6 +1,6 @@
-# Aura Inventory
+# Aura Logiciel
 
-Site vitrine commercial pour **Aura_logiciel_inventoryversion1**. Le front-end statique reste sans dependance ni compilation ; le service prive optionnel d'achat et d'activation necessite Python, PostgreSQL et Redis. Interface responsive en francais et anglais, sans police distante ni service de suivi.
+Site vitrine commercial pour **Aura Logiciel**. Le front-end statique reste sans dependance ni compilation ; le service prive optionnel d'achat et d'activation necessite Python, PostgreSQL et Redis. Interface responsive en francais et anglais, sans police distante ni service de suivi.
 
 ## Consultation locale
 
@@ -30,18 +30,18 @@ L'image est affichee entierement, sans recadrage ni deformation. Aucun televerse
 
 ### Nouveau service d'achat et d'activation
 
-Le projet inclut maintenant un service Python separe dans `license_service`, une page [Cle et activation](activate.html), des outils de publication et l'integration des nouvelles licences dans le logiciel situe dans `C:\Fichier laptop saute\Aura_logociel_inventory version1`.
+Le projet inclut maintenant un service Python separe dans `license_service`, une page [Cle et activation](activate.html), des outils de publication et l'integration des nouvelles licences dans le logiciel situe dans `C:\Fichier laptop saute\Aura Logiciel`.
 
 - Paiement unique Stripe Checkout, sans abonnement automatique. PayPal, Natcom, Digicel et Moneris ne sont **pas** integres a ce parcours.
 - Une cle aleatoire derivee cryptographiquement par commande, un seul poste par cle et un bail Ed25519 de **trois jours exactement**. Les licences perpetuelles version 1 restent acceptees.
-- Renouvellement **manuel** dans Aura : Aide > Licence et activation, saisir la meme cle puis Activer / renouveler en ligne. La cle n'est pas conservee par l'application. La connexion Internet seule ne renouvelle rien.
+- Renouvellement **manuel** dans Aura Logiciel : Aide > Licence et activation, saisir la meme cle puis Activer / renouveler en ligne. La cle n'est pas conservee par l'application. La connexion Internet seule ne renouvelle rien.
 - La livraison exige un webhook Stripe signe et un paiement confirme pour le prix configure cote serveur. Une page de retour seule ne livre jamais de cle. Le client HTTPS verifie les certificats avec un trousseau de confiance `certifi`, a maintenir a jour dans les nouvelles versions.
 - Remboursement, meme partiel, ou contestation : aucun nouveau bail. Un bail deja emis reste utilisable jusqu'a son expiration (au plus trois jours).
 - Aucune securite absolue : le controle local et l'horloge peuvent etre modifies par un administrateur du poste. Aucune garantie « 100 % securisee » n'est fournie.
 
 **Etat local :** API et integration preparees, ventes desactivees, aucun compte marchand utilise, aucun installateur signe produit ou publie. Voir les procedures de [deploiement et construction](#deploiement-du-service-et-des-installateurs) ci-dessous.
 
-- [Accueil](index.html) : positionnement, cas d'usage, transparence sur Aura et FAQ. Le visuel du tableau de bord reste une illustration, pas une capture du logiciel.
+- [Accueil](index.html) : positionnement, cas d'usage, transparence sur Aura Logiciel et FAQ. Le visuel du tableau de bord reste une illustration, pas une capture du logiciel.
 - [Fonctionnalites](features.html) : domaines a confirmer lors d'une demonstration.
 - [Offres](pricing.html) : licence, abonnement et accompagnement sur devis, sans prix inventes.
 - [Achat et activation](buy.html) : demande par e-mail et acces au nouveau parcours, desactive par defaut.
@@ -75,7 +75,7 @@ Configurer les variables de `license_service\.env.example` dans le gestionnaire 
 Utiliser l'outil existant du **logiciel**, pas le site, pour creer une nouvelle paire de cles sur un poste editeur :
 
 ```powershell
-Set-Location 'C:\Fichier laptop saute\Aura_logociel_inventory version1'
+Set-Location 'C:\Fichier laptop saute\Aura Logiciel'
 .\.venv\Scripts\python.exe tools\license_admin.py keygen --private-key C:\Aura-secrets\online.private.pem --public-keys C:\Aura-secrets\online-public\public_keys.json
 ```
 
@@ -159,7 +159,7 @@ Dans le logiciel : executer `python -m unittest discover -s tests -p test_licens
 
 Mario Auberjuste envisage de vendre en son nom personnel a des entreprises et particuliers de tout le Canada, Quebec inclus. Cela ne prouve ni son lieu d'etablissement, ni une immatriculation, ni son statut fiscal. Adresse professionnelle et telephone restent a fournir ; prix, duree du droit d'utilisation, prestations, remboursements, hebergement et conservation des donnees restent a definir. Ne pas inventer ces informations et ne pas ouvrir les ventes.
 
-Aura est distribue comme logiciel proprietaire. Le package de diffusion doit verifier les droits sur le code, les contributions, les images, les guides et les autres contenus, ainsi que les licences et mentions exactes de toutes les dependances et bibliotheques natives livrees. Ne publier aucun installateur tant que le dossier proprietaire/tierces n'est pas complete et l'activation n'a pas ete revue.
+Aura Logiciel est distribue comme logiciel proprietaire. Le package de diffusion doit verifier les droits sur le code, les contributions, les images, les guides et les autres contenus, ainsi que les licences et mentions exactes de toutes les dependances et bibliotheques natives livrees. Ne publier aucun installateur tant que le dossier proprietaire/tierces n'est pas complete et l'activation n'a pas ete revue.
 
 Voir [Avant commercialisation](legal/readiness.html), [Mentions et cadre commercial](legal/terms.html), [Confidentialite](legal/privacy.html) et [Licences et sources](legal/software.html). Ces pages donnent les faits connus et blocages, pas une attestation de conformite. Les droits legaux des consommateurs ne sont pas exclus. L'information bilingue ne remplace pas les exigences applicables a la remise du contrat francais et a une eventuelle volonte expresse de contracter dans une autre langue.
 

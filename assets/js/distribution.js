@@ -94,8 +94,8 @@
                 } else if (data.state === 'paid' && /^AURA-[A-Za-z0-9_-]{43}$/.test(data.activation_key)) {
                     keyOutput.value = data.activation_key;
                     keyOutput.parentElement.hidden = false;
-                    show('Conservez votre clé dans un endroit sûr. Saisissez-la dans Aura pour activer ce poste.',
-                        'Keep your key somewhere safe. Enter it in Aura to activate this device.');
+                    show('Conservez votre clé dans un endroit sûr. Saisissez-la dans Aura Logiciel pour activer ce poste.',
+                        'Keep your key somewhere safe. Enter it in Aura Logiciel to activate this device.');
                 } else {
                     throw new Error(text('Réponse de livraison invalide.', 'Invalid delivery response.'));
                 }
@@ -117,26 +117,26 @@
         if (!downloads) return;
         downloads.replaceChildren();
         if (!Array.isArray(config?.releases)) {
-            console.error('Aura: missing or invalid public release configuration.');
+            console.error('Aura Logiciel: missing or invalid public release configuration.');
             return;
         }
         for (const release of config.releases) {
             if (!release || typeof release.name !== 'string' || typeof release.version !== 'string'
                 || !/^[a-f0-9]{64}$/i.test(release.sha256) || !Number.isSafeInteger(release.bytes)
                 || release.bytes <= 0 || typeof release.url !== 'string') {
-                console.error('Aura: invalid release metadata; download not displayed.');
+                console.error('Aura Logiciel: invalid release metadata; download not displayed.');
                 continue;
             }
             let url;
             try {
                 url = new URL(release.url, location.href);
             } catch (error) {
-                console.error('Aura: invalid release URL.', error);
+                console.error('Aura Logiciel: invalid release URL.', error);
                 continue;
             }
             if (url.origin !== location.origin || !url.pathname.startsWith('/releases/')
                 || url.search || url.hash) {
-                console.error('Aura: release URL must be a same-origin /releases/ file.');
+                console.error('Aura Logiciel: release URL must be a same-origin /releases/ file.');
                 continue;
             }
             const article = document.createElement('article');

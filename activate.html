@@ -1,62 +1,23 @@
-﻿(() => {
-const API_BASE = "http://127.0.0.1:8080";
-const params = new URLSearchParams(window.location.search);
-const sessionId = (params.get("session_id") || "").trim();
-
-async function verifierEtRecupererCle(sid, tentative = 1) {
-if (!sid) return;
-const statusBox = document.querySelector("#claim-status") || document.body.appendChild(
-Object.assign(document.createElement("p"), { id: "claim-status" })
-);
-statusBox.style.color = "#374151";
-statusBox.textContent = "Vérification de votre paiement Stripe en cours...";
-
-try {
-const res = await fetch(`${API_BASE}/api/orders/claim?session_id=${encodeURIComponent(sid)}`);
-const data = await res.json();
-
-if (res.status === 404) {
-if (tentative >= 10) {
-statusBox.style.color = "#dc2626";
-statusBox.textContent = "Délai dépassé. Cliquez sur le bouton pour réessayer ou contactez le support.";
-return;
-}
-statusBox.textContent = `Confirmation Stripe en attente (tentative ${tentative}/10)...`;
-setTimeout(() => verifierEtRecupererCle(sid, tentative + 1), 3000);
-return;
-}
-
-if (!res.ok) {
-statusBox.style.color = "#dc2626";
-statusBox.textContent = data.error || "Impossible de récupérer la clé.";
-return;
-}
-
-statusBox.style.color = "#059669";
-statusBox.textContent = "";
-const titre = document.createElement("strong");
-titre.textContent = "Paiement confirmé ! Voici votre clé d'activation (copiez-la et conservez-la précieusement) : ";
-const codeEl = document.createElement("code");
-codeEl.textContent = data.key;
-statusBox.append(titre, document.createElement("br"), codeEl);
-} catch (err) {
-statusBox.style.color = "#dc2626";
-statusBox.textContent = "Erreur de connexion au serveur de licences.";
-}
-}
-
-if (sessionId) {
-verifierEtRecupererCle(sessionId);
-}
-
-document.querySelectorAll("button, a").forEach((el) => {
-if (el.textContent && el.textContent.includes("Vérifier le paiement et récupérer la clé")) {
-el.addEventListener("click", (e) => {
-e.preventDefault();
-const sid = sessionId || prompt("Entrez votre référence de session Stripe (cs_...) :");
-if (sid) verifierEtRecupererCle(sid.trim());
-});
-}
-});
-})();
-
+<!doctype html>
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' http://127.0.0.1:8080; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6653cc">
+<meta name="description" content="Vérifiez votre paiement et récupérez votre clé d’activation Aura Logiciel." data-en="Check your payment and retrieve your Aura Logiciel activation key.">
+<title>Clé et activation — Aura Logiciel</title><link rel="icon" href="assets/img/logo.png" type="image/png"><link rel="stylesheet" href="assets/css/style.css"><script src="assets/js/main.js" defer></script><script src="assets/js/activate.js" defer></script>
+  <link rel="stylesheet" href="assets/css/premium-theme.css">
+</head>
+<body data-title-en="Key & activation — Aura Logiciel">
+<div data-header></div><noscript><nav class="noscript"><a href="index.html">Accueil</a><a href="buy.html">Achat</a><a href="contact.html">Contact</a></nav><p class="noscript">Cette page nécessite JavaScript. Écrivez directement à auberjustem0@gmail.com.</p></noscript>
+<main id="main">
+<section class="wrap page-hero"><p class="eyebrow" data-en="Key & activation">CLÉ ET ACTIVATION</p><h1 data-en="Retrieve your key.<br><span class='accent'>Activate Aura Logiciel.</span>">Récupérez votre clé.<br><span class="accent">Activez Aura Logiciel.</span></h1><p data-en="After a confirmed Stripe payment, your activation key is displayed here.">Après un paiement Stripe confirmé, votre clé d’activation s’affiche ici.</p></section>
+<section class="wrap page-content">
+<div class="card full">
+<h2 data-en="Check my payment">Vérifier mon paiement</h2>
+<p data-en="If you were redirected here after paying, the check starts automatically. Otherwise, use the button and enter your Stripe session reference (cs_...).">Si vous avez été redirigé ici après le paiement, la vérification démarre automatiquement. Sinon, utilisez le bouton et saisissez votre référence de session Stripe (cs_...).</p>
+<button class="button" type="button">Vérifier le paiement et récupérer la clé</button>
+<p id="claim-status" role="status" aria-live="polite"></p>
+</div>
+<p class="micro"><a href="buy.html" data-en="Back to purchase & activation ↗">Retour à l’achat et à l’activation ↗</a></p>
+</section></main><div data-footer></div>
+</body></html>
